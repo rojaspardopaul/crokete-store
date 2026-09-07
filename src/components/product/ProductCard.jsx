@@ -151,11 +151,21 @@ const ProductCard = ({ product, attributes }) => {
         price: selectedOpt.price,
         originalPrice: selectedOpt.originalPrice,
       };
-      const existingQty = items.find((i) => i.id === newItem.id)?.quantity ?? 0;
+      const existingItem = items.find(
+        (i) =>
+          i.id === newItem.id ||
+          (i._id === newItem._id &&
+            i.variant?._id === newItem.variant?._id)
+      );
+      const existingQty = existingItem?.quantity ?? 0;
       if (existingQty + 1 > selectedOpt.quantity) {
         return notifyError(`¡Solo quedan ${selectedOpt.quantity} unidad${selectedOpt.quantity === 1 ? "" : "es"} disponibles!`);
       }
-      addItem(newItem);
+      if (existingItem) {
+        updateItemQuantity(existingItem.id, existingQty + 1);
+      } else {
+        addItem(newItem);
+      }
       notifySuccess(`${showingTranslateValue(p?.title)} agregado al carrito!`);
       openCartOnDesktop();
       setAddedAnimation(true);

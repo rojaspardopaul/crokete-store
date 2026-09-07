@@ -190,9 +190,7 @@ export default function useProductAction({
         id:
           product?.variants.length <= 0
             ? product._id
-            : product._id +
-              "-" +
-              variantTitle?.map((att) => selectVariant[att._id]).join("-"),
+            : product._id + "-" + selectVariant._id,
         title:
           product?.variants.length <= 0
             ? showingTranslateValue(product.title)

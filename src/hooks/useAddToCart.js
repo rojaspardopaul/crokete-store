@@ -17,14 +17,21 @@ const useAddToCart = () => {
   // console.log("items", items);
 
   const handleAddItem = (product, quantity = item, { openCart = true } = {}) => {
-    const result = items.find((i) => i.id === product.id);
+    const result = items.find(
+      (i) =>
+        i.id === product.id ||
+        (i.variant?._id &&
+          product.variant?._id &&
+          i._id === product._id &&
+          i.variant._id === product.variant._id)
+    );
     const { variants, categories, description, ...updatedProduct } = product;
 
     const availableStock = product?.variant?.quantity ?? product?.stock;
 
     if (result !== undefined) {
       if (result?.quantity + quantity <= availableStock) {
-        addItem(updatedProduct, quantity);
+        updateItemQuantity(result.id, result.quantity + quantity);
         notifySuccess(`${quantity} ${product.title} agregado al carrito!`);
         if (openCart) openCartOnDesktop();
       } else {
