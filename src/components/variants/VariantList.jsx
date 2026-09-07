@@ -26,7 +26,7 @@ const VariantList = ({
       ...selectVariant,
       [att]: v,
     });
-    setSelectVa({ [att]: v });
+    setSelectVa((current) => ({ ...current, [att]: v }));
   };
 
   // Unique variant values
@@ -49,7 +49,7 @@ const VariantList = ({
 
   return (
     <>
-      {option === "Dropdown" ? (
+      {option?.toLowerCase() === "dropdown" ? (
         <Select
           onValueChange={handleChangeVariant}
           value={selectVariant[att] || ""}

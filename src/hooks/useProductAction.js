@@ -32,12 +32,31 @@ export default function useProductAction({
 
   const currency = globalSetting?.default_currency || "$";
 
+  const getVariantAttributeKeys = (variants) => {
+    const fixedFields = new Set([
+      "originalPrice",
+      "price",
+      "discount",
+      "quantity",
+      "barcode",
+      "sku",
+      "productId",
+      "image",
+      "_id",
+      "id",
+    ]);
+    return Object.keys(variants?.[0] || {}).filter((key) => !fixedFields.has(key));
+  };
+
   // Handle variant & price updates
   useEffect(() => {
     // console.log('value', value, product);
     if (value) {
+      const attributeKeys = getVariantAttributeKeys(product?.variants);
       const result = product?.variants?.filter((variant) =>
-        Object.keys(selectVa).every((k) => selectVa[k] === variant[k])
+        Object.keys(selectVa)
+          .filter((key) => attributeKeys.includes(key))
+          .every((key) => selectVa[key] === variant[key])
       );
 
       const res = result?.map(
@@ -56,7 +75,9 @@ export default function useProductAction({
         })
       );
 
-      const filterKey = Object.keys(Object.assign({}, ...res));
+      const filterKey = attributeKeys.filter((key) =>
+        res.some((variant) => Object.prototype.hasOwnProperty.call(variant, key))
+      );
       const selectVar = filterKey?.reduce(
         (obj, key) => ({ ...obj, [key]: selectVariant[key] }),
         {}
@@ -76,7 +97,6 @@ export default function useProductAction({
 
       setVariants(result);
       setSelectVariant(result2);
-      setSelectVa(result2);
       setSelectedImage(result2?.image);
       setStock(result2?.quantity);
       const price = getNumber(result2?.price);
@@ -88,17 +108,25 @@ export default function useProductAction({
       setPrice(price);
       setOriginalPrice(originalPrice);
     } else if (product?.variants?.length > 0) {
+      const firstVariant = product.variants[0];
+      const attributeKeys = getVariantAttributeKeys(product.variants);
       const result = product?.variants?.filter((variant) =>
-        Object.keys(selectVa).every((k) => selectVa[k] === variant[k])
+        Object.keys(selectVa)
+          .filter((key) => attributeKeys.includes(key))
+          .every((key) => selectVa[key] === variant[key])
       );
 
       setVariants(result);
-      setStock(product.variants[0]?.quantity);
-      setSelectVariant(product.variants[0]);
-      setSelectVa(product.variants[0]);
-      setSelectedImage(product.variants[0]?.image);
-      const price = getNumber(product.variants[0]?.price);
-      const originalPrice = getNumber(product.variants[0]?.originalPrice);
+      setStock(firstVariant?.quantity);
+      setSelectVariant(firstVariant);
+      if (Object.keys(selectVa).length === 0) {
+        setSelectVa(
+          Object.fromEntries(attributeKeys.map((key) => [key, firstVariant[key]]))
+        );
+      }
+      setSelectedImage(firstVariant?.image);
+      const price = getNumber(firstVariant?.price);
+      const originalPrice = getNumber(firstVariant?.originalPrice);
       const discountPercentage = getNumber(
         ((originalPrice - price) / originalPrice) * 100
       );
