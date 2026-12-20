@@ -6,6 +6,7 @@ import Image from "next/image";
 import { FaWhatsapp } from "react-icons/fa";
 import { IoClose } from "react-icons/io5";
 import { useSetting } from "@context/SettingContext";
+import { normalizeWhatsAppNumber } from "@utils/whatsapp";
 
 const FloatingWhatsApp = () => {
   const pathname = usePathname();
@@ -53,8 +54,11 @@ const FloatingWhatsApp = () => {
   const shopName =
     globalSetting?.shop_name || storeCustomization?.setting?.shop_name || "Crokete";
   const whatsappNumber =
-    globalSetting?.whatsapp || globalSetting?.phone || "+523310448051";
-  const cleanPhone = whatsappNumber.replace(/[^\d]/g, "");
+    globalSetting?.contact ||
+    globalSetting?.whatsapp ||
+    globalSetting?.phone ||
+    "+523342560905";
+  const cleanPhone = normalizeWhatsAppNumber(whatsappNumber);
   const predefinedText = `Hola ${shopName}, quiero contactarlos`;
   const whatsappUrl = `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodeURIComponent(predefinedText)}`;
 

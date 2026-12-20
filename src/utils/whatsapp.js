@@ -8,15 +8,19 @@
  * en ciertos navegadores/sistemas operativos.
  */
 
+export const normalizeWhatsAppNumber = (phoneNumber) => {
+  const digits = String(phoneNumber || '').replace(/[^\d]/g, '');
+  return digits.length === 10 ? `52${digits}` : digits;
+};
+
 /**
  * Genera la URL de WhatsApp con el mensaje codificado
- * @param {string} phoneNumber - Numero de telefono en formato internacional (ej: 523310448051)
+ * @param {string} phoneNumber - Numero de telefono en formato internacional o mexicano de 10 digitos
  * @param {string} message - Mensaje a enviar
  * @returns {string} URL de WhatsApp lista para abrir
  */
 export const generateWhatsAppURL = (phoneNumber, message) => {
-  // Limpiar el numero de telefono: quitar todo excepto digitos
-  const cleanPhone = phoneNumber.replace(/[^\d]/g, '');
+  const cleanPhone = normalizeWhatsAppNumber(phoneNumber);
 
   const encodedMessage = encodeURIComponent(message);
 

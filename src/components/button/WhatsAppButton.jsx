@@ -34,7 +34,11 @@ const WhatsAppButton = ({
   const [isOpening, setIsOpening] = useState(false);
   
   // Obtener número de WhatsApp desde configuración o usar el número por defecto
-  const whatsappNumber = globalSetting?.whatsapp || globalSetting?.phone || "+523310448051";
+  const whatsappNumber =
+    globalSetting?.contact ||
+    globalSetting?.whatsapp ||
+    globalSetting?.phone ||
+    "+523342560905";
   
   // Obtener moneda desde configuración
   const currency = globalSetting?.default_currency || "$";
