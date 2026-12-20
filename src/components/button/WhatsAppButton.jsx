@@ -29,13 +29,13 @@ const WhatsAppButton = ({
   fullWidth = false,
   showIcon = true,
 }) => {
-  const { globalSetting } = useSetting();
+  const { globalSetting, storeCustomization } = useSetting();
   const userInfo = getUserSession();
   const [isOpening, setIsOpening] = useState(false);
   
   // Obtener número de WhatsApp desde configuración o usar el número por defecto
   const whatsappNumber =
-    globalSetting?.contact ||
+    storeCustomization?.footer?.social_whatsapp ||
     globalSetting?.whatsapp ||
     globalSetting?.phone ||
     "+523342560905";

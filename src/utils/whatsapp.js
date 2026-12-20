@@ -10,6 +10,9 @@
 
 export const normalizeWhatsAppNumber = (phoneNumber) => {
   const digits = String(phoneNumber || '').replace(/[^\d]/g, '');
+  if (digits.length === 13 && digits.startsWith('521')) {
+    return `52${digits.slice(3)}`;
+  }
   return digits.length === 10 ? `52${digits}` : digits;
 };
 

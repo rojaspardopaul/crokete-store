@@ -54,7 +54,7 @@ const FloatingWhatsApp = () => {
   const shopName =
     globalSetting?.shop_name || storeCustomization?.setting?.shop_name || "Crokete";
   const whatsappNumber =
-    globalSetting?.contact ||
+    storeCustomization?.footer?.social_whatsapp ||
     globalSetting?.whatsapp ||
     globalSetting?.phone ||
     "+523342560905";
